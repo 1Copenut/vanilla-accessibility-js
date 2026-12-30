@@ -38,6 +38,14 @@ RovingMultiselect.prototype.handleFocusOut = function () {
 
 RovingMultiselect.prototype.handleKeyDown = function (e) {
   switch (e.key) {
+    case "a":
+    case "A": {
+      if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) break;
+      e.preventDefault();
+      if (!e.repeat) this.toggleAll();
+      break;
+    }
+
     case keys.LEFT:
     case keys.UP: {
       e.preventDefault();
@@ -81,9 +89,19 @@ RovingMultiselect.prototype.toggleChecked = function () {
   }
 };
 
-RovingMultiselect.prototype.toggleHelperText = function () {
-  const isSelected = this.focusedItem.getAttribute("aria-checked");
-  let screenReaderText = this.focusedItem.lastElementChild;
+RovingMultiselect.prototype.toggleAll = function () {
+  const checkAll = this.listItems.some(
+    (item) => item.getAttribute("aria-checked") !== "true"
+  );
+  this.listItems.forEach((item) => {
+    item.setAttribute("aria-checked", String(checkAll));
+    this.toggleHelperText(item);
+  });
+};
+
+RovingMultiselect.prototype.toggleHelperText = function (item = this.focusedItem) {
+  const isSelected = item.getAttribute("aria-checked");
+  let screenReaderText = item.lastElementChild;
 
   if (isSelected === "true") {
     screenReaderText.textContent = "  is checked";

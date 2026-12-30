@@ -31,7 +31,9 @@
     </ul>
     <hr />
     <h2 id="heading-2">Select multiple options</h2>
-    <ul aria-labelledby="heading-2" id="list-group-2" class="roving-list" role="listbox" aria-multiselectable="true">
+    <p id="multiselect-instructions">Press Ctrl+A to select all options. If all are selected, press Ctrl+A to clear them.</p>
+    <ul aria-labelledby="heading-2" aria-describedby="multiselect-instructions" id="list-group-2" class="roving-list"
+      role="listbox" aria-multiselectable="true">
       <li tabindex="0" aria-checked="true" aria-selected="true"
         class="roving-multiselect-list-item roving-multiselect-list-item--selected" role="option">Option number one
         <span class="roving-multiselect-list-item--sr-only"> is checked by default</span>
